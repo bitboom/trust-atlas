@@ -1,12 +1,12 @@
 # Inventory
 
-Snapshot: 2026-10-07
+Snapshot: 2026-11-28
 
-**86 entities · 122 relationships · 65 source records**
+**88 entities · 128 relationships · 70 source records**
 
 ## Classification to leaf
 
-The catalogue has three levels: **Trust Atlas → 7 entity-type categories → 86 entity leaves**. Including the root and categories, that is 94 navigation nodes. Classification nodes are presentation metadata, not additional research entities.
+The catalogue has three levels: **Trust Atlas → 8 entity-type categories → 88 entity leaves**. Including the root and categories, that is 97 navigation nodes. Classification nodes are presentation metadata, not additional research entities.
 
 Each entity appears once under its primary type. Catalogue leaves are records, not terminal vertices of the knowledge graph.
 
@@ -19,6 +19,7 @@ Each entity appears once under its primary type. Catalogue leaves are records, n
 | Modes and reference configurations | 4 |
 | Service/design versions | 10 |
 | Standards | 2 |
+| Vulnerability records | 2 |
 
 ## Other organizing dimensions
 
@@ -32,7 +33,7 @@ There are 4 declared scope layers and 10 populated topic branches. These are sep
 | foundations | 7 |
 | hardware | 22 |
 | open-tee | 7 |
-| private-ai | 10 |
+| private-ai | 12 |
 | stateful-agents | 21 |
 | trusted-actuation | 4 |
 | vm-isolation | 4 |

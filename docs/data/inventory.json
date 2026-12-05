@@ -1,9 +1,9 @@
 {
   "project": "Trust Atlas",
-  "as_of": "2026-10-07",
-  "graph_entity_count": 86,
-  "graph_relationship_count": 122,
-  "source_record_count": 65,
+  "as_of": "2026-11-28",
+  "graph_entity_count": 88,
+  "graph_relationship_count": 128,
+  "source_record_count": 70,
   "declared_scope_layer_count": 4,
   "scope_layers": [
     "Hardware security mechanisms",
@@ -19,7 +19,7 @@
     "foundations": 7,
     "hardware": 22,
     "open-tee": 7,
-    "private-ai": 10,
+    "private-ai": 12,
     "stateful-agents": 21,
     "trusted-actuation": 4,
     "vm-isolation": 4
@@ -31,7 +31,8 @@
     "implementation": 10,
     "hardware": 12,
     "standard": 2,
-    "configuration": 4
+    "configuration": 4,
+    "vulnerability": 2
   },
   "hardware_kind_counts": {
     "GPU": 4,
@@ -42,9 +43,9 @@
     "root": "Trust Atlas",
     "depth": 3,
     "root_count": 1,
-    "category_count": 7,
-    "leaf_count": 86,
-    "total_navigation_nodes": 94,
+    "category_count": 8,
+    "leaf_count": 88,
+    "total_navigation_nodes": 97,
     "categories": [
       {
         "id": "type-paper",
@@ -180,6 +181,15 @@
           "std-rats",
           "std-ohttp"
         ]
+      },
+      {
+        "id": "type-vulnerability",
+        "name": "Vulnerability records",
+        "count": 2,
+        "entity_ids": [
+          "v-cve-2026-20685",
+          "v-cve-2026-44908"
+        ]
       }
     ],
     "leaf_definition": "Each entity appears once under its primary type. Catalogue leaves are records, not terminal vertices of the knowledge graph."
@@ -244,7 +254,9 @@
       "i-azure-ncc-h100v5",
       "i-openai-dots-2026-10",
       "h-jetson-agx-thor",
-      "p-contego-tee-2019"
+      "p-contego-tee-2019",
+      "v-cve-2026-20685",
+      "v-cve-2026-44908"
     ],
     "lineage_latest_leaves": [
       "i-apple-pcc-gcp-2026",

@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 TYPE_NAMES={'paper':'Papers','concept':'Concepts','technology':'Security technologies',
     'hardware':'Hardware families and platforms','configuration':'Modes and reference configurations',
-    'implementation':'Service/design versions','standard':'Standards','attack':'Attack records'}
+    'implementation':'Service/design versions','standard':'Standards','attack':'Attack records','vulnerability':'Vulnerability records'}
 
 def inventory(atlas):
     entities=atlas['entities']; types=Counter(e['type'] for e in entities)

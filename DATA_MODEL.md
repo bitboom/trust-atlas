@@ -8,14 +8,14 @@ The top-level project profile records the canonical name, English language polic
 
 | Collection | Meaning | Main fields |
 |---|---|---|
-| `entities` | Papers, concepts, technologies, versioned implementations, standards, and attacks | `id`, `type`, `name`, `year`, `branch`, `review_status`, `source_ids`, `details` |
+| `entities` | Papers, concepts, technologies, versioned implementations, standards, attacks, and vulnerabilities | `id`, `type`, `name`, `year`, `branch`, `review_status`, `source_ids`, `details` |
 | `sources` | Retrievable evidence | `id`, `title`, `url`, `publisher`, `kind`, `published_date`, `accessed_date`, `access_status` |
 | `claims` | Statements bounded by scope and time | `id`, `subject_id`, `statement`, `epistemic_status`, `evidence`, `valid_at`, `scope` |
 | `relations` | Typed links between entities | `id`, `from_id`, `to_id`, `type`, `claim_id`, `lineage`, `review_status` |
 | `metrics` | Versioned, provider-specific observations | `id`, `entity_id`, `name`, `value`, `unit`, `provider`, `observed_at`, `source_id`, `status`, `details` |
 | `research_queue` | Missing public evidence and source-verification questions | `id`, `batch`, `topic`, `question`, `required_evidence`, `status` |
 
-Schema 0.3 distinguishes `hardware` (CPU/GPU families and physical platforms) from `technology` (security capabilities), and `configuration` (CC modes or reference integrations) from `implementation` (service/design profiles). Hardware needs vendor, kind, and support scope; configurations need a document version, date, and component constraints. A capability record does not imply that every SKU or deployment enables it.
+Schema 0.3 distinguishes `hardware` (CPU/GPU families and physical platforms) from `technology` (security capabilities), and `configuration` (CC modes or reference integrations) from `implementation` (service/design profiles). A `vulnerability` record captures a disclosed CVE finding with its affected system, attacker capability, affected property, and fix status. Hardware needs vendor, kind, and support scope; configurations need a document version, date, and component constraints. A capability record does not imply that every SKU or deployment enables it.
 
 `data/inventory.json` is a derived type catalogue. Its leaves are entity records assigned once to a primary type. Its classification root and categories are not extra graph entities; graph-theoretic endpoints depend on edge selection and direction.
 

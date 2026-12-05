@@ -57,7 +57,7 @@ def validate(atlas):
             check(False, f'{context}: invalid date')
 
     date(atlas.get('as_of'), 'as_of')
-    entity_types = {'paper', 'concept', 'technology', 'implementation', 'standard', 'attack', 'hardware', 'configuration'}
+    entity_types = {'paper', 'concept', 'technology', 'implementation', 'standard', 'attack', 'vulnerability', 'hardware', 'configuration'}
     statuses = {'discovered', 'screened', 'extracted', 'verified', 'accepted', 'source_checked'}
     epistemic = {'paper_report', 'vendor_statement', 'independently_validated', 'analyst_inference', 'unknown'}
     relation_types = {'cites', 'extends', 'explicitly_inspired_by', 'studies', 'uses', 'alternative_to', 'attacks', 'mitigates', 'evolves_from', 'related_to', 'supports', 'contains', 'validated_with', 'supports_mode'}

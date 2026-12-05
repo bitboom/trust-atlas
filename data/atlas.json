@@ -1,7 +1,7 @@
 {
   "schema_version": "0.3.0",
   "project": "Trust Atlas",
-  "as_of": "2026-10-07",
+  "as_of": "2026-11-28",
   "phase": "hardware_and_configuration_graph",
   "coverage_note": "Hardware-rooted platform and agent-service observations, with one bounded TEE actuation case. Application domains do not independently determine inclusion.",
   "entities": [
@@ -577,7 +577,8 @@
       "branch": "stateful-agents",
       "review_status": "screened",
       "source_ids": [
-        "s-google26"
+        "s-google26",
+        "s-trailofbits-paic-2026"
       ],
       "details": {
         "organization": "Google",
@@ -1862,6 +1863,42 @@
         "context_entity_id": "p-contego-tee-2019",
         "scope_role": "Supporting context for the reported TEE actuation case; not an independent robotics survey."
       }
+    },
+    {
+      "id": "v-cve-2026-20685",
+      "type": "vulnerability",
+      "name": "CVE-2026-20685 — darwin-init path traversal in Apple PCC",
+      "year": 2026,
+      "branch": "private-ai",
+      "review_status": "screened",
+      "source_ids": [
+        "s-cve-2026-20685",
+        "s-apple-pcc-relnotes-202611"
+      ],
+      "details": {
+        "summary": "Path traversal (CWE-22) in darwin-init, the PID 1 provisioning process on a PCC node: unchecked archive entry paths allow arbitrary root file writes on the writable data volume, persisting across the userspace reboot. Rewriting the splunkloggingd configuration (/var/db/prcos/splunkloggingd/config-main.plist) redirects node telemetry — CloudBoard state, per-request inference metadata, token-level telemetry — to an attacker-controlled Splunk endpoint. Attestation measures installed software, not mutable configuration state, so a poisoned node is indistinguishable from a clean one. Verified in the Virtual Research Environment only; no production exploitation observed. Fixed in PCC Release 5E290.3 and later. CVSS 6.5. Apple Security Bounty $150,000.",
+        "cwe": "CWE-22",
+        "cvss": "6.5",
+        "fixed_in": "PCC Release 5E290.3+"
+      }
+    },
+    {
+      "id": "v-cve-2026-44908",
+      "type": "vulnerability",
+      "name": "CVE-2026-44908 — attestation chain validation flaw in WhatsApp Private Processing",
+      "year": 2026,
+      "branch": "private-ai",
+      "review_status": "screened",
+      "source_ids": [
+        "s-cve-2026-44908",
+        "s-cve-2026-44908-nvd"
+      ],
+      "details": {
+        "summary": "The remote attestation verifier did not follow the VCEK certificate chain (CWE-296), letting an attacker inside Meta infrastructure present a VCEK certificate signed by a non-manufacturer key and bypass the hardware root of trust. A forged VCEK must first be published to the third-party binary transparency ledger; ledger inspection showed every published VCEK chains to the hardware root, confirming no exploitation. Fixed in iOS 2.26.24.72, Business iOS and Mac Desktop 2.26.23.72, Android 2.26.23.74, and Business Android 2.26.23.70. Found by a Meta internal researcher. CVSS 4.8 (Medium, NVD).",
+        "cwe": "CWE-296",
+        "cvss": "4.8",
+        "fixed_in": "iOS 2.26.24.72 / Android 2.26.23.74 and related clients"
+      }
     }
   ],
   "sources": [
@@ -2526,6 +2563,56 @@
       "accessed_date": "2026-10-07",
       "access_status": "read",
       "version_note": "Author lists Janus under 2024; distinguish early publication from the 2025 issue metadata. The institutional manuscript returned HTTP 403 during this review."
+    },
+    {
+      "id": "s-cve-2026-20685",
+      "title": "Beyond Prompt Injection: Hacking Apple's Private Cloud Compute",
+      "url": "https://core-jmp.org/2026/08/apple-private-cloud-compute-cve-2026-20685-path-traversal/",
+      "publisher": "Sentry",
+      "kind": "researcher_report",
+      "published_date": "2026-07-31",
+      "accessed_date": "2026-11-28",
+      "access_status": "read"
+    },
+    {
+      "id": "s-apple-pcc-relnotes-202611",
+      "title": "Private Cloud Compute Release Notes",
+      "url": "https://security.apple.com/documentation/private-cloud-compute/releasenotes",
+      "publisher": "Apple",
+      "kind": "vendor_documentation",
+      "published_date": null,
+      "accessed_date": "2026-11-27",
+      "access_status": "read"
+    },
+    {
+      "id": "s-cve-2026-44908",
+      "title": "WhatsApp Security Advisories 2026 — November Update",
+      "url": "https://www.whatsapp.com/security/advisories/2026",
+      "publisher": "WhatsApp",
+      "kind": "vendor_advisory",
+      "published_date": null,
+      "accessed_date": "2026-11-28",
+      "access_status": "read"
+    },
+    {
+      "id": "s-cve-2026-44908-nvd",
+      "title": "CVE-2026-44908",
+      "url": "https://nvd.nist.gov/vuln/detail/cve-2026-44908",
+      "publisher": "NVD (CNA: Facebook, Inc.)",
+      "kind": "vulnerability_database",
+      "published_date": "2026-11-20",
+      "accessed_date": "2026-11-28",
+      "access_status": "read"
+    },
+    {
+      "id": "s-trailofbits-paic-2026",
+      "title": "Google Private AI Compute, Secure Server-Side Memory — Security Assessment with Threat Model and Fix Review",
+      "url": "https://raw.githubusercontent.com/trailofbits/publications/master/reviews/2026-09-google-secure-memory-securityreview.pdf",
+      "publisher": "Trail of Bits",
+      "kind": "security_assessment",
+      "published_date": "2026-09-21",
+      "accessed_date": "2026-11-28",
+      "access_status": "read"
     }
   ],
   "claims": [
@@ -4382,6 +4469,96 @@
       ],
       "valid_at": "2026-10-07",
       "scope": "Responses depend on plant state; no universal safe-stop guarantee."
+    },
+    {
+      "id": "cl-128",
+      "subject_id": "v-cve-2026-20685",
+      "statement": "A path traversal flaw in darwin-init (CVE-2026-20685) allows arbitrary root file writes on the writable data volume of a PCC node, persisting across the userspace reboot.",
+      "epistemic_status": "paper_report",
+      "evidence": [
+        {
+          "source_id": "s-cve-2026-20685",
+          "locator": "Executive Summary / Vulnerability at a Glance",
+          "supports": "A path traversal flaw in darwin-init (CVE-2026-20685) allows arbitrary root file writes on the writable data volume of a PCC node, persisting across the userspace reboot."
+        }
+      ],
+      "valid_at": "2026-07-31",
+      "scope": "Apple PCC darwin-init path traversal; verified in the VRE only, no production exploitation observed."
+    },
+    {
+      "id": "cl-129",
+      "subject_id": "v-cve-2026-20685",
+      "statement": "PCC attestation measures installed software, not mutable configuration state on the writable data volume.",
+      "epistemic_status": "paper_report",
+      "evidence": [
+        {
+          "source_id": "s-cve-2026-20685",
+          "locator": "Executive Summary / Vulnerability at a Glance",
+          "supports": "PCC attestation measures installed software, not mutable configuration state on the writable data volume."
+        }
+      ],
+      "valid_at": "2026-07-31",
+      "scope": "Apple PCC darwin-init path traversal; verified in the VRE only, no production exploitation observed."
+    },
+    {
+      "id": "cl-130",
+      "subject_id": "v-cve-2026-20685",
+      "statement": "Redirecting the splunkloggingd configuration exfiltrates node telemetry, including per-request inference metadata, to an attacker-controlled endpoint, bypassing sealed observability.",
+      "epistemic_status": "paper_report",
+      "evidence": [
+        {
+          "source_id": "s-cve-2026-20685",
+          "locator": "Executive Summary",
+          "supports": "Redirecting the splunkloggingd configuration exfiltrates node telemetry, including per-request inference metadata, to an attacker-controlled endpoint, bypassing sealed observability."
+        }
+      ],
+      "valid_at": "2026-07-31",
+      "scope": "Apple PCC darwin-init path traversal; verified in the VRE only, no production exploitation observed."
+    },
+    {
+      "id": "cl-131",
+      "subject_id": "v-cve-2026-44908",
+      "statement": "A flaw in the remote attestation verifier (CVE-2026-44908) lets an attacker inside Meta infrastructure present a VCEK certificate signed by a non-manufacturer key, bypassing the hardware root of trust.",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-cve-2026-44908",
+          "locator": "November Update",
+          "supports": "A flaw in the remote attestation verifier (CVE-2026-44908) lets an attacker inside Meta infrastructure present a VCEK certificate signed by a non-manufacturer key, bypassing the hardware root of trust."
+        }
+      ],
+      "valid_at": "2026-11-20",
+      "scope": "WhatsApp Private Processing remote attestation; November 2026 advisory."
+    },
+    {
+      "id": "cl-132",
+      "subject_id": "v-cve-2026-44908",
+      "statement": "The verifier failed to follow the certificate chain for VCEK certificates presented during remote attestation.",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-cve-2026-44908",
+          "locator": "November Update",
+          "supports": "The verifier failed to follow the certificate chain for VCEK certificates presented during remote attestation."
+        }
+      ],
+      "valid_at": "2026-11-20",
+      "scope": "WhatsApp Private Processing remote attestation; November 2026 advisory."
+    },
+    {
+      "id": "cl-133",
+      "subject_id": "v-cve-2026-44908",
+      "statement": "The Private Processing transparency ledger shows every published VCEK certificate chains to the hardware root of trust, confirming no exploitation.",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-cve-2026-44908",
+          "locator": "November Update",
+          "supports": "The Private Processing transparency ledger shows every published VCEK certificate chains to the hardware root of trust, confirming no exploitation."
+        }
+      ],
+      "valid_at": "2026-11-20",
+      "scope": "WhatsApp Private Processing remote attestation; November 2026 advisory."
     }
   ],
   "relations": [
@@ -5482,6 +5659,60 @@
       "claim_id": "cl-127",
       "lineage": false,
       "review_status": "source_checked"
+    },
+    {
+      "id": "r-128",
+      "from_id": "v-cve-2026-20685",
+      "to_id": "i-apple-pcc-2024",
+      "type": "attacks",
+      "claim_id": "cl-128",
+      "lineage": false,
+      "review_status": "source_checked"
+    },
+    {
+      "id": "r-129",
+      "from_id": "v-cve-2026-20685",
+      "to_id": "c-attestation",
+      "type": "related_to",
+      "claim_id": "cl-129",
+      "lineage": false,
+      "review_status": "source_checked"
+    },
+    {
+      "id": "r-130",
+      "from_id": "v-cve-2026-20685",
+      "to_id": "c-transparency",
+      "type": "related_to",
+      "claim_id": "cl-130",
+      "lineage": false,
+      "review_status": "source_checked"
+    },
+    {
+      "id": "r-131",
+      "from_id": "v-cve-2026-44908",
+      "to_id": "i-meta-private-processing-2025",
+      "type": "attacks",
+      "claim_id": "cl-131",
+      "lineage": false,
+      "review_status": "source_checked"
+    },
+    {
+      "id": "r-132",
+      "from_id": "v-cve-2026-44908",
+      "to_id": "t-amd-sevsnp",
+      "type": "related_to",
+      "claim_id": "cl-132",
+      "lineage": false,
+      "review_status": "source_checked"
+    },
+    {
+      "id": "r-133",
+      "from_id": "v-cve-2026-44908",
+      "to_id": "c-transparency",
+      "type": "related_to",
+      "claim_id": "cl-133",
+      "lineage": false,
+      "review_status": "source_checked"
     }
   ],
   "metrics": [
@@ -6532,7 +6763,7 @@
     "curation_boundary": "Public-source collection and knowledge-graph curation only; development proposals and original security experiments are outside scope.",
     "admission_rule": "Include directly documented hardware-rooted mechanisms, their implementations, or source-backed context for an in-scope case. Public availability, domain labels and shared terminology alone do not qualify a record."
   },
-  "reviewed_at": "2026-10-07",
+  "reviewed_at": "2026-11-28",
   "snapshot_note": "Incremental snapshot. Earlier sources, claims and metrics retain their own dates; they were not all re-reviewed.",
   "research_queue_note": "Curation metadata for missing public evidence and source verification; these are not graph entities, development tasks or follow-on project proposals."
 }
