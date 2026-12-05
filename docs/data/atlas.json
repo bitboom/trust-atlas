@@ -1,7 +1,7 @@
 {
   "schema_version": "0.3.0",
   "project": "Trust Atlas",
-  "as_of": "2026-11-28",
+  "as_of": "2026-12-05",
   "phase": "hardware_and_configuration_graph",
   "coverage_note": "Hardware-rooted platform and agent-service observations, with one bounded TEE actuation case. Application domains do not independently determine inclusion.",
   "entities": [
@@ -523,23 +523,23 @@
       "branch": "private-ai",
       "review_status": "screened",
       "source_ids": [
-        "s-apple26"
+        "s-apple26",
+        "s-apple-pcc-guide-2026-11"
       ],
       "details": {
         "organization": "Apple / Google / NVIDIA",
         "product_family": "apple-pcc",
         "version_label": "2026-06-08",
-        "as_of": "2026-06-08",
-        "deployment_status": "expansion_announced_ramp_described",
-        "description": "Announcement identifies NVIDIA GPUs, Intel TDX and Google Titan; full rollout status requires follow-up.",
+        "as_of": "2026-11-22",
+        "deployment_status": "first_production_release_ramping",
+        "description": "First PCC on Google Cloud release in production, serving requests at the launch of the 27.0 operating systems; during the preview period it is gradually ramping toward the complete set of PCC properties. Two node platforms (Apple silicon and Google Cloud) enforce the same security and privacy guarantees.",
         "independent_validation_reviewed": false,
         "threat_model_status": "preliminary_vendor_description",
         "unknowns": [
           "full TCB review",
-          "current deployment verification",
           "independent audit scope"
         ],
-        "summary": "An announced PCC expansion using a Google Cloud configuration with TDX, NVIDIA GPUs, and Titan. Completed rollout requires separate evidence."
+        "summary": "PCC on Google Cloud in production since the 27.0 launch, ramping toward the complete set of PCC properties during the preview period."
       }
     },
     {
@@ -2613,6 +2613,16 @@
       "published_date": "2026-09-21",
       "accessed_date": "2026-11-28",
       "access_status": "read"
+    },
+    {
+      "id": "s-apple-pcc-guide-2026-11",
+      "title": "Private Cloud Compute Security Guide",
+      "url": "https://security.apple.com/documentation/private-cloud-compute/releasenotes",
+      "publisher": "Apple",
+      "kind": "vendor_documentation",
+      "published_date": "2026-11-22",
+      "accessed_date": "2026-12-05",
+      "access_status": "read"
     }
   ],
   "claims": [
@@ -4559,6 +4569,111 @@
       ],
       "valid_at": "2026-11-20",
       "scope": "WhatsApp Private Processing remote attestation; November 2026 advisory."
+    },
+    {
+      "id": "cl-134",
+      "subject_id": "i-apple-pcc-gcp-2026",
+      "statement": "PCC serves requests across two node platforms, Apple silicon and Google Cloud, under the same security and privacy guarantees.",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-apple-pcc-guide-2026-11",
+          "locator": "Evaluating PCC / Overview",
+          "supports": "PCC serves requests across two node platforms, Apple silicon and Google Cloud, under the same security and privacy guarantees."
+        }
+      ],
+      "valid_at": "2026-11-22",
+      "scope": "PCC two-platform operation; November 2026 Security Guide revision."
+    },
+    {
+      "id": "cl-135",
+      "subject_id": "i-apple-pcc-2024",
+      "statement": "PCC requirements are grouped into three layers — High-security inference, Verified service and cloud, Frontier security and privacy — each addressing a broader class of adversary.",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-apple-pcc-guide-2026-11",
+          "locator": "Evaluating PCC / Overview",
+          "supports": "PCC requirements are grouped into three layers — High-security inference, Verified service and cloud, Frontier security and privacy — each addressing a broader class of adversary."
+        }
+      ],
+      "valid_at": "2026-11-22",
+      "scope": "PCC Security Guide November 2026 revision; requirements structure."
+    },
+    {
+      "id": "cl-136",
+      "subject_id": "i-apple-pcc-gcp-2026",
+      "statement": "A Google Cloud Research Environment provisions a PCC node on real cloud hardware so researchers can inspect telemetry egress from Google Cloud nodes.",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-apple-pcc-guide-2026-11",
+          "locator": "Evaluating PCC / Accidental disclosure, System observability",
+          "supports": "A Google Cloud Research Environment provisions a PCC node on real cloud hardware so researchers can inspect telemetry egress from Google Cloud nodes."
+        }
+      ],
+      "valid_at": "2026-11-22",
+      "scope": "Google Cloud Research Environment; November 2026 Security Guide revision."
+    },
+    {
+      "id": "cl-137",
+      "subject_id": "i-apple-pcc-gcp-2026",
+      "statement": "The first PCC on Google Cloud release is in production, serving requests at the launch of the 27.0 operating systems; during the preview period it is gradually ramping toward the complete set of PCC properties.",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-apple-pcc-guide-2026-11",
+          "locator": "Release Notes",
+          "supports": "The first PCC on Google Cloud release is in production, serving requests at the launch of the 27.0 operating systems; during the preview period it is gradually ramping toward the complete set of PCC properties."
+        }
+      ],
+      "valid_at": "2026-11-22",
+      "scope": "First PCC on Google Cloud production release."
+    },
+    {
+      "id": "cl-138",
+      "subject_id": "i-apple-pcc-gcp-2026",
+      "statement": "Verification of a node's certificate inclusion in the PCC transparency log is not yet enforced; devices, proxy nodes and ensemble leaders validate the DCA CA signature but do not yet enforce transparency inclusion proofs (issue 167793384).",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-apple-pcc-guide-2026-11",
+          "locator": "Release Notes",
+          "supports": "Verification of a node's certificate inclusion in the PCC transparency log is not yet enforced; devices, proxy nodes and ensemble leaders validate the DCA CA signature but do not yet enforce transparency inclusion proofs (issue 167793384)."
+        }
+      ],
+      "valid_at": "2026-11-22",
+      "scope": "PCC transparency log inclusion; known limitation."
+    },
+    {
+      "id": "cl-139",
+      "subject_id": "i-apple-pcc-gcp-2026",
+      "statement": "The keys that sign cost tokens are not yet published to the Apple Transparency Service.",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-apple-pcc-guide-2026-11",
+          "locator": "Release Notes",
+          "supports": "The keys that sign cost tokens are not yet published to the Apple Transparency Service."
+        }
+      ],
+      "valid_at": "2026-11-22",
+      "scope": "Cost token signing keys; known limitation (issue 181951488)."
+    },
+    {
+      "id": "cl-140",
+      "subject_id": "i-apple-pcc-gcp-2026",
+      "statement": "Google Cloud node attestation covers all components that can affect the privacy of user data, up to the application runtime.",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-apple-pcc-guide-2026-11",
+          "locator": "Evaluating PCC / Google Cloud Node Attestation",
+          "supports": "Google Cloud node attestation covers all components that can affect the privacy of user data, up to the application runtime."
+        }
+      ],
+      "valid_at": "2026-11-22",
+      "scope": "Google Cloud node attestation scope; November 2026 Security Guide revision."
     }
   ],
   "relations": [
@@ -5713,6 +5828,24 @@
       "claim_id": "cl-133",
       "lineage": false,
       "review_status": "source_checked"
+    },
+    {
+      "id": "r-134",
+      "from_id": "i-apple-pcc-gcp-2026",
+      "to_id": "c-transparency",
+      "type": "uses",
+      "claim_id": "cl-138",
+      "lineage": false,
+      "review_status": "source_checked"
+    },
+    {
+      "id": "r-135",
+      "from_id": "i-apple-pcc-gcp-2026",
+      "to_id": "c-attestation",
+      "type": "related_to",
+      "claim_id": "cl-140",
+      "lineage": false,
+      "review_status": "source_checked"
     }
   ],
   "metrics": [
@@ -6763,7 +6896,7 @@
     "curation_boundary": "Public-source collection and knowledge-graph curation only; development proposals and original security experiments are outside scope.",
     "admission_rule": "Include directly documented hardware-rooted mechanisms, their implementations, or source-backed context for an in-scope case. Public availability, domain labels and shared terminology alone do not qualify a record."
   },
-  "reviewed_at": "2026-11-28",
+  "reviewed_at": "2026-12-05",
   "snapshot_note": "Incremental snapshot. Earlier sources, claims and metrics retain their own dates; they were not all re-reviewed.",
   "research_queue_note": "Curation metadata for missing public evidence and source verification; these are not graph entities, development tasks or follow-on project proposals."
 }

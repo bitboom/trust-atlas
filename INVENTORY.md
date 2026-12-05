@@ -1,8 +1,8 @@
 # Inventory
 
-Snapshot: 2026-11-28
+Snapshot: 2026-12-05
 
-**88 entities · 128 relationships · 70 source records**
+**88 entities · 130 relationships · 71 source records**
 
 ## Classification to leaf
 
