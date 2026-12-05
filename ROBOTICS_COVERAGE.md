@@ -6,7 +6,7 @@ Scope reviewed **2026-10-07** against the hardware-rooted mission that predates 
 
 Robotics is not an independent coverage objective for Trust Atlas. Some mechanisms and a specific TEE application case fit the existing objective; a general robotics-security catalogue does not.
 
-The initial extraction grouped 13 entities and 14 relationships under robotics. This review retains **nine entities and ten relationships**, reclassifies them by mechanism or bounded case, and separates the four-record ROS/DDS cluster from the active graph. The current dataset has **88 entities, 130 relationships and 71 source records**. Bibliometrics and the retained relationship claims are unchanged.
+The initial extraction grouped 13 entities and 14 relationships under robotics. This review retains **nine entities and ten relationships**, reclassifies them by mechanism or bounded case, and separates the four-record ROS/DDS cluster from the active graph. The current dataset has **89 entities, 131 relationships and 74 source records**. Bibliometrics and the retained relationship claims are unchanged.
 
 ## Admission criteria
 

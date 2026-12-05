@@ -2,11 +2,11 @@
 
 Snapshot: 2026-12-05
 
-**88 entities · 130 relationships · 71 source records**
+**89 entities · 131 relationships · 74 source records**
 
 ## Classification to leaf
 
-The catalogue has three levels: **Trust Atlas → 8 entity-type categories → 88 entity leaves**. Including the root and categories, that is 97 navigation nodes. Classification nodes are presentation metadata, not additional research entities.
+The catalogue has three levels: **Trust Atlas → 8 entity-type categories → 89 entity leaves**. Including the root and categories, that is 98 navigation nodes. Classification nodes are presentation metadata, not additional research entities.
 
 Each entity appears once under its primary type. Catalogue leaves are records, not terminal vertices of the knowledge graph.
 
@@ -15,7 +15,7 @@ Each entity appears once under its primary type. Catalogue leaves are records, n
 | Papers | 16 |
 | Concepts | 25 |
 | Security technologies | 17 |
-| Hardware families and platforms | 12 |
+| Hardware families and platforms | 13 |
 | Modes and reference configurations | 4 |
 | Service/design versions | 10 |
 | Standards | 2 |
@@ -31,7 +31,7 @@ There are 4 declared scope layers and 10 populated topic branches. These are sep
 | attacks | 2 |
 | enclaves | 3 |
 | foundations | 7 |
-| hardware | 22 |
+| hardware | 23 |
 | open-tee | 7 |
 | private-ai | 12 |
 | stateful-agents | 21 |
@@ -40,6 +40,6 @@ There are 4 declared scope layers and 10 populated topic branches. These are sep
 
 ## Hardware detail
 
-4 GPU, 5 CPU, 3 Platform.
+4 GPU, 6 CPU, 3 Platform.
 
 The full typed graph has no single canonical leaf count. Directed endpoint diagnostics are included in `data/inventory.json`; they are not the same as the catalogue leaves.

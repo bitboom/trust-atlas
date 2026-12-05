@@ -430,7 +430,9 @@
       "branch": "hardware",
       "review_status": "screened",
       "source_ids": [
-        "s-sgx"
+        "s-sgx",
+        "s-intel-sgx-tdx-20261009",
+        "s-msft-azure-sql-sgx-eos"
       ],
       "details": {
         "first_release_year": null,
@@ -447,7 +449,9 @@
       "source_ids": [
         "s-apple26",
         "s-tdx",
-        "s-intel-hw-guide"
+        "s-intel-hw-guide",
+        "s-intel-sgx-tdx-20261009",
+        "s-intel-tdx-quoting-874303"
       ],
       "details": {
         "first_release_year": null,
@@ -1899,6 +1903,25 @@
         "cvss": "4.8",
         "fixed_in": "iOS 2.26.24.72 / Android 2.26.23.74 and related clients"
       }
+    },
+    {
+      "id": "h-intel-diamond-rapids",
+      "type": "hardware",
+      "name": "Intel Diamond Rapids Xeon",
+      "year": null,
+      "branch": "hardware",
+      "review_status": "screened",
+      "source_ids": [
+        "s-intel-sgx-tdx-20261009"
+      ],
+      "details": {
+        "vendor": "Intel",
+        "hardware_kind": "CPU",
+        "architecture": "Diamond Rapids",
+        "summary": "Next-generation Xeon platform announced in October 2026 as the last planned platform to include Intel SGX; generation and launch year are not stated in the cited source.",
+        "support_scope": "Last planned Xeon platform to support Intel SGX; SGX support continues into the early 2030s. Family-level support; check exact SKU and OEM platform enablement.",
+        "enablement": "SKU/platform, firmware, software, mode, and attestation must be checked."
+      }
     }
   ],
   "sources": [
@@ -2621,6 +2644,36 @@
       "publisher": "Apple",
       "kind": "vendor_documentation",
       "published_date": "2026-11-22",
+      "accessed_date": "2026-12-05",
+      "access_status": "read"
+    },
+    {
+      "id": "s-intel-sgx-tdx-20261009",
+      "title": "Confidential Computing — Growing Momentum, Sharpened Focus",
+      "url": "https://www.intel.com/content/www/us/en/newsroom/opinion/confidential-computing-growing-momentum-sharpened-focus.html",
+      "publisher": "Intel",
+      "kind": "vendor_documentation",
+      "published_date": "2026-10-09",
+      "accessed_date": "2026-10-17",
+      "access_status": "read"
+    },
+    {
+      "id": "s-intel-tdx-quoting-874303",
+      "title": "Intel TDX Module Extension for Quoting (Ref. #874303-001US, DRAFT)",
+      "url": "https://cdrdv2-public.intel.com/874303/Intel-TDX-Module-Extension-for-Quoting-Service-874303-0001-26022026.pdf",
+      "publisher": "Intel",
+      "kind": "vendor_documentation",
+      "published_date": "2026-02-26",
+      "accessed_date": "2026-10-21",
+      "access_status": "read"
+    },
+    {
+      "id": "s-msft-azure-sql-sgx-eos",
+      "title": "Always Encrypted with Intel SGX enclaves migration guide",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-enclaves-migration",
+      "publisher": "Microsoft",
+      "kind": "vendor_documentation",
+      "published_date": null,
       "accessed_date": "2026-12-05",
       "access_status": "read"
     }
@@ -4674,6 +4727,96 @@
       ],
       "valid_at": "2026-11-22",
       "scope": "Google Cloud node attestation scope; November 2026 Security Guide revision."
+    },
+    {
+      "id": "cl-141",
+      "subject_id": "h-intel-diamond-rapids",
+      "statement": "Diamond Rapids is the last planned Xeon platform to include Intel SGX.",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-intel-sgx-tdx-20261009",
+          "locator": "Focusing Our Roadmap Where Customers Are Going",
+          "supports": "Diamond Rapids is the last planned Xeon platform to include Intel SGX."
+        }
+      ],
+      "valid_at": "2026-10-09",
+      "scope": "Intel SGX roadmap; Diamond Rapids as last SGX platform (roadmap announcement, not a discontinuation)."
+    },
+    {
+      "id": "cl-142",
+      "subject_id": "t-intel-sgx",
+      "statement": "Support and security updates for SGX-bearing platforms continue into the early 2030s.",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-intel-sgx-tdx-20261009",
+          "locator": "Focusing Our Roadmap Where Customers Are Going",
+          "supports": "Support and security updates for SGX-bearing platforms continue into the early 2030s."
+        }
+      ],
+      "valid_at": "2026-10-09",
+      "scope": "Intel SGX support horizon; 'early 2030s' as stated, no specific end year."
+    },
+    {
+      "id": "cl-143",
+      "subject_id": "t-intel-tdx",
+      "statement": "Intel is focusing its Confidential Computing roadmap on Intel TDX.",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-intel-sgx-tdx-20261009",
+          "locator": "Focusing Our Roadmap Where Customers Are Going",
+          "supports": "Intel is focusing its Confidential Computing roadmap on Intel TDX."
+        }
+      ],
+      "valid_at": "2026-10-09",
+      "scope": "Intel Confidential Computing roadmap focus."
+    },
+    {
+      "id": "cl-144",
+      "subject_id": "t-intel-tdx",
+      "statement": "Planned TDX investments include trusted I/O via TDX Connect, post-quantum cryptography, and enhanced attestation.",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-intel-sgx-tdx-20261009",
+          "locator": "Focusing Our Roadmap Where Customers Are Going",
+          "supports": "Planned TDX investments include trusted I/O via TDX Connect, post-quantum cryptography, and enhanced attestation."
+        }
+      ],
+      "valid_at": "2026-10-09",
+      "scope": "TDX roadmap investment items, not generally-available releases."
+    },
+    {
+      "id": "cl-145",
+      "subject_id": "t-intel-tdx",
+      "statement": "An alternative TDX quote-generation path that does not depend on the Quoting Enclave or Quoting TD (Quoting Service, with S3M-based attestation) is published in an Intel DRAFT specification (Ref. #874303, February 2026); the document is a work in progress and implies no product commitment, and it does not state that any post-SGX platform adopts it.",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-intel-tdx-quoting-874303",
+          "locator": "§1.1 Scope; §2.1 Overview",
+          "supports": "An alternative TDX quote-generation path that does not depend on the Quoting Enclave or Quoting TD (Quoting Service, with S3M-based attestation) is published in an Intel DRAFT specification (Ref. #874303, February 2026); the document is a work in progress and implies no product commitment, and it does not state that any post-SGX platform adopts it."
+        }
+      ],
+      "valid_at": "2026-02-26",
+      "scope": "TDX quoting alternative design; DRAFT specification, adoption unconfirmed."
+    },
+    {
+      "id": "cl-146",
+      "subject_id": "t-intel-sgx",
+      "statement": "Always Encrypted with Intel SGX enclaves in Azure SQL Database reaches the end of support on October 31, 2027; after that date Azure moves remaining DC-series databases to a supported standard-series compute tier and enables VBS enclaves.",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-msft-azure-sql-sgx-eos",
+          "locator": "Important notice",
+          "supports": "Always Encrypted with Intel SGX enclaves in Azure SQL Database reaches the end of support on October 31, 2027; after that date Azure moves remaining DC-series databases to a supported standard-series compute tier and enables VBS enclaves."
+        }
+      ],
+      "valid_at": "2026-12-05",
+      "scope": "Azure SQL Database Always Encrypted SGX end of support; cloud-service milestone, not an Intel SGX end date."
     }
   ],
   "relations": [
@@ -5844,6 +5987,15 @@
       "to_id": "c-attestation",
       "type": "related_to",
       "claim_id": "cl-140",
+      "lineage": false,
+      "review_status": "source_checked"
+    },
+    {
+      "id": "r-136",
+      "from_id": "h-intel-diamond-rapids",
+      "to_id": "t-intel-sgx",
+      "type": "supports",
+      "claim_id": "cl-141",
       "lineage": false,
       "review_status": "source_checked"
     }

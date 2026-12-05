@@ -6,10 +6,10 @@
   "as_of": "2026-12-05",
   "phase": "hardware_and_configuration_graph",
   "counts": {
-    "entities": 88,
-    "sources": 71,
-    "claims": 135,
-    "relations": 130,
+    "entities": 89,
+    "sources": 74,
+    "claims": 141,
+    "relations": 131,
     "metrics": 31,
     "research_queue": 21
   },
