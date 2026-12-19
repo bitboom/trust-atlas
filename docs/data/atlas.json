@@ -452,7 +452,8 @@
         "s-intel-hw-guide",
         "s-intel-sgx-tdx-20261009",
         "s-intel-tdx-quoting-874303",
-        "s-intel-sgx-transition"
+        "s-intel-sgx-transition",
+        "s-intel-community-pqc-attestation-2026"
       ],
       "details": {
         "first_release_year": null,
@@ -1914,7 +1915,9 @@
       "branch": "hardware",
       "review_status": "screened",
       "source_ids": [
-        "s-intel-sgx-tdx-20261009"
+        "s-intel-sgx-tdx-20261009",
+        "s-intel-pqc-20261214",
+        "s-intel-community-pqc-attestation-2026"
       ],
       "details": {
         "vendor": "Intel",
@@ -2699,6 +2702,27 @@
       "accessed_date": "2026-12-12",
       "access_status": "read",
       "version_note": "No publication date shown on the page; observed 2026-12-12."
+    },
+    {
+      "id": "s-intel-pqc-20261214",
+      "title": "Recent cryptography developments – Intel's perspective",
+      "url": "https://www.intel.com/content/www/us/en/newsroom/opinion/recent-cryptography-developments.html",
+      "publisher": "Intel",
+      "kind": "vendor_documentation",
+      "published_date": "2026-12-14",
+      "accessed_date": "2026-12-19",
+      "access_status": "read"
+    },
+    {
+      "id": "s-intel-community-pqc-attestation-2026",
+      "title": "Post-quantum signatures for SGX/TDX DCAP attestation planned and when (Intel Community staff replies)",
+      "url": "https://community.intel.com/t/post-quantum-signatures-for-sgx-tdx-dcap-attestation-planned-and-when/144115/6",
+      "publisher": "Intel",
+      "kind": "vendor_documentation",
+      "published_date": "2026-11-10",
+      "accessed_date": "2026-12-19",
+      "access_status": "read",
+      "version_note": "Intel staff replies in a community forum thread (2026-10-17 to 2026-11-10), not an official Intel roadmap publication."
     }
   ],
   "claims": [
@@ -4945,6 +4969,51 @@
       ],
       "valid_at": "2026-12-12",
       "scope": "Migration option described by Intel; source page carries no publication date, valid_at is the observation date."
+    },
+    {
+      "id": "cl-154",
+      "subject_id": "h-intel-diamond-rapids",
+      "statement": "Intel Xeon 6 platforms use post-quantum cryptography to sign essential Intel firmware and encrypt memory, and PQC capabilities expand in Diamond Rapids.",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-intel-pqc-20261214",
+          "locator": "Intel perspective on PQC transition",
+          "supports": "Intel Xeon 6 platforms use post-quantum cryptography to sign essential Intel firmware and encrypt memory, and PQC capabilities expand in Diamond Rapids."
+        }
+      ],
+      "valid_at": "2026-12-14",
+      "scope": "Platform firmware signing and memory encryption as stated by Intel; the article does not specify TDX attestation algorithms or dates."
+    },
+    {
+      "id": "cl-155",
+      "subject_id": "h-intel-diamond-rapids",
+      "statement": "Diamond Rapids will be the first Xeon platform to fully support PQC end-to-end, including DICE-based attestation for TDX, while also supporting legacy SGX-based (non-PQC) attestation during its lifetime.",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-intel-community-pqc-attestation-2026",
+          "locator": "Intel staff reply in community forum thread",
+          "supports": "Diamond Rapids will be the first Xeon platform to fully support PQC end-to-end, including DICE-based attestation for TDX, while also supporting legacy SGX-based (non-PQC) attestation during its lifetime."
+        }
+      ],
+      "valid_at": "2026-11-10",
+      "scope": "Forum staff statement, not an official roadmap commitment; no Diamond Rapids launch date stated."
+    },
+    {
+      "id": "cl-156",
+      "subject_id": "t-intel-tdx",
+      "statement": "Sapphire Rapids, Emerald Rapids, and Granite Rapids are not planned to receive PQC TDX attestation via TDX-module or microcode update; Intel SGX will not transition to PQC.",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-intel-community-pqc-attestation-2026",
+          "locator": "Intel staff reply in community forum thread",
+          "supports": "Sapphire Rapids, Emerald Rapids, and Granite Rapids are not planned to receive PQC TDX attestation via TDX-module or microcode update; Intel SGX will not transition to PQC."
+        }
+      ],
+      "valid_at": "2026-11-10",
+      "scope": "Limitation stated by Intel staff in a community forum; not an official roadmap publication."
     }
   ],
   "relations": [
@@ -6151,6 +6220,15 @@
       "to_id": "c-attestation",
       "type": "related_to",
       "claim_id": "cl-152",
+      "lineage": false,
+      "review_status": "source_checked"
+    },
+    {
+      "id": "r-140",
+      "from_id": "h-intel-diamond-rapids",
+      "to_id": "t-intel-tdx",
+      "type": "supports",
+      "claim_id": "cl-155",
       "lineage": false,
       "review_status": "source_checked"
     }
