@@ -1,9 +1,9 @@
 {
   "project": "Trust Atlas",
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-19",
   "graph_entity_count": 89,
-  "graph_relationship_count": 131,
-  "source_record_count": 74,
+  "graph_relationship_count": 133,
+  "source_record_count": 75,
   "declared_scope_layer_count": 4,
   "scope_layers": [
     "Hardware security mechanisms",

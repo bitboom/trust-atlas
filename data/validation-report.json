@@ -3,13 +3,13 @@
   "errors": [],
   "project": "Trust Atlas",
   "primary_language": "en",
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-19",
   "phase": "hardware_and_configuration_graph",
   "counts": {
     "entities": 89,
-    "sources": 74,
-    "claims": 141,
-    "relations": 131,
+    "sources": 75,
+    "claims": 146,
+    "relations": 133,
     "metrics": 31,
     "research_queue": 21
   },
