@@ -14,7 +14,7 @@ TEE, confidential computing, and Private AI are the initial research focus. The 
 
 ## Current status
 
-Incremental research snapshot: **2026-12-19**. After the application-scope review, the graph contains **89 entities, 133 relationships, and 75 source records**, including 16 papers, 13 hardware families/platforms, four mode/reference configurations, ten service/design-version profiles, and two vulnerability records. Earlier sources, claims and citation observations retain their own dates; this snapshot does not refresh all prior records. Citation observations have been matched for 14 papers; two paper records have explicit missing citation observations. Full literature extraction and review of publicly disclosed independent assurance remain unfinished.
+Incremental research snapshot: **2026-12-19**. After the application-scope review, the graph contains **89 entities, 134 relationships, and 76 source records**, including 16 papers, 13 hardware families/platforms, four mode/reference configurations, ten service/design-version profiles, and two vulnerability records. Earlier sources, claims and citation observations retain their own dates; this snapshot does not refresh all prior records. Citation observations have been matched for 14 papers; two paper records have explicit missing citation observations. Full literature extraction and review of publicly disclosed independent assurance remain unfinished.
 
 The interactive exploration view includes hardware, research, and selected-node maps. The public site is published from `docs/` on the `main` branch using GitHub Pages. See [hardware coverage](HARDWARE_COVERAGE.md) for the new Intel, AMD, NVIDIA, and Azure paths and their limits.
 

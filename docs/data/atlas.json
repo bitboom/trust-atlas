@@ -451,7 +451,8 @@
         "s-tdx",
         "s-intel-hw-guide",
         "s-intel-sgx-tdx-20261009",
-        "s-intel-tdx-quoting-874303"
+        "s-intel-tdx-quoting-874303",
+        "s-intel-sgx-transition"
       ],
       "details": {
         "first_release_year": null,
@@ -2687,6 +2688,17 @@
       "published_date": "2026-12-10",
       "accessed_date": "2026-12-12",
       "access_status": "read"
+    },
+    {
+      "id": "s-intel-sgx-transition",
+      "title": "Transition Paths for Intel SGX Applications to Intel TDX",
+      "url": "https://cc-enabling.trustedservices.intel.com/intel-sgx-transition-path/print_page/",
+      "publisher": "Intel",
+      "kind": "vendor_documentation",
+      "published_date": null,
+      "accessed_date": "2026-12-12",
+      "access_status": "read",
+      "version_note": "No publication date shown on the page; observed 2026-12-12."
     }
   ],
   "claims": [
@@ -4903,6 +4915,36 @@
       ],
       "valid_at": "2026-12-10",
       "scope": "Stated future plan (preparing), not a deployed capability."
+    },
+    {
+      "id": "cl-152",
+      "subject_id": "t-intel-tdx",
+      "statement": "Intel TDX attests the confidential VM’s authenticity and integrity but does not natively attest applications running inside the CVM; a lift-and-shift TCB includes virtual firmware and the full guest OS.",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-intel-sgx-transition",
+          "locator": "Option A1",
+          "supports": "Intel TDX attests the confidential VM’s authenticity and integrity but does not natively attest applications running inside the CVM; a lift-and-shift TCB includes virtual firmware and the full guest OS."
+        }
+      ],
+      "valid_at": "2026-12-12",
+      "scope": "Attestation granularity trade-off when migrating SGX applications to TDX; source page carries no publication date, valid_at is the observation date."
+    },
+    {
+      "id": "cl-153",
+      "subject_id": "t-intel-tdx",
+      "statement": "Confidential Containers most closely replicate SGX’s small TCB and granular software attestation on TDX, combining guest CVM attestation with policy-based verification of signed or encrypted container images.",
+      "epistemic_status": "vendor_statement",
+      "evidence": [
+        {
+          "source_id": "s-intel-sgx-transition",
+          "locator": "Option A3",
+          "supports": "Confidential Containers most closely replicate SGX’s small TCB and granular software attestation on TDX, combining guest CVM attestation with policy-based verification of signed or encrypted container images."
+        }
+      ],
+      "valid_at": "2026-12-12",
+      "scope": "Migration option described by Intel; source page carries no publication date, valid_at is the observation date."
     }
   ],
   "relations": [
@@ -6100,6 +6142,15 @@
       "to_id": "c-nontargetability",
       "type": "uses",
       "claim_id": "cl-148",
+      "lineage": false,
+      "review_status": "source_checked"
+    },
+    {
+      "id": "r-139",
+      "from_id": "t-intel-tdx",
+      "to_id": "c-attestation",
+      "type": "related_to",
+      "claim_id": "cl-152",
       "lineage": false,
       "review_status": "source_checked"
     }

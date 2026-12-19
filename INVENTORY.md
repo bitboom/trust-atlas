@@ -2,7 +2,7 @@
 
 Snapshot: 2026-12-19
 
-**89 entities · 133 relationships · 75 source records**
+**89 entities · 134 relationships · 76 source records**
 
 ## Classification to leaf
 

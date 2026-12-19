@@ -7,9 +7,9 @@
   "phase": "hardware_and_configuration_graph",
   "counts": {
     "entities": 89,
-    "sources": 75,
-    "claims": 146,
-    "relations": 133,
+    "sources": 76,
+    "claims": 148,
+    "relations": 134,
     "metrics": 31,
     "research_queue": 21
   },
